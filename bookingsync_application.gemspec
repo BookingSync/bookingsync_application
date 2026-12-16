@@ -25,6 +25,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'dotenv-rails'
 
   s.add_development_dependency 'appraisal'
+  s.add_development_dependency 'csv' # required by jsonapi-resources, no longer a default gem in Ruby 3.4
   s.add_development_dependency 'rspec-rails'
   s.add_development_dependency 'factory_bot_rails'
   s.add_development_dependency 'sqlite3', '>= 1.4.0'
