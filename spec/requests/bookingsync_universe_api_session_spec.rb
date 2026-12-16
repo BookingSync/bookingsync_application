@@ -108,8 +108,12 @@ RSpec.describe "BookingSync Universe API token and the session cookie", type: :r
         get "/oauth_sign_in_probe/2"
       end
 
-      it "keeps the OAuth session unchanged" do
+      it "serves the token request as the token's account and keeps the OAuth session unchanged" do
         token_request
+
+        expect(response).to have_http_status(200)
+        expect(response.parsed_body).to eq("account_id" => 1)
+
         admin_request
 
         expect(response.body).to eq("admin for account 2")

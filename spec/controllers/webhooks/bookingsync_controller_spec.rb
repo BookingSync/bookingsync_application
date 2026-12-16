@@ -1,6 +1,17 @@
 require 'rails_helper'
 
 describe Webhooks::BookingsyncController do
+  def with_webhook_secret(value)
+    previous = ENV.fetch("BOOKINGSYNC_WEBHOOK_SECRET", nil)
+    ENV["BOOKINGSYNC_WEBHOOK_SECRET"] = value
+    yield
+  ensure
+    ENV["BOOKINGSYNC_WEBHOOK_SECRET"] = previous
+  end
+
+  # Ignore any BOOKINGSYNC_WEBHOOK_SECRET from the shell or .env; contexts below override it.
+  around { |example| with_webhook_secret(nil) { example.run } }
+
   before do
     @request.env['HTTPS'] = 'on'
     ENV["BOOKINGSYNC_APP_SECRET"] = "36ed189dd28fd9576d7745c74fac7d4c1bfa03da37d6e5d7a667b67f6e8d16ed"
@@ -31,14 +42,6 @@ describe Webhooks::BookingsyncController do
       post :everything, body: "foo"
       expect(response.status).to eq 422
     end
-  end
-
-  def with_webhook_secret(value)
-    previous = ENV.fetch("BOOKINGSYNC_WEBHOOK_SECRET", nil)
-    ENV["BOOKINGSYNC_WEBHOOK_SECRET"] = value
-    yield
-  ensure
-    ENV["BOOKINGSYNC_WEBHOOK_SECRET"] = previous
   end
 
   context "when BOOKINGSYNC_WEBHOOK_SECRET is set" do
