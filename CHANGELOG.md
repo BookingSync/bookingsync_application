@@ -1,5 +1,7 @@
 # master
 
+* Add `csv` as a runtime dependency, required by `jsonapi-resources` on Ruby 3.4+
+
 # 4.2.0 - 2024-01-17
 
 * Set `accounts_user_id` and `user_id` for Universe API
