@@ -1,5 +1,8 @@
 # master
 
+* Don't create or change the browser session when a request is authenticated with a BookingSync Universe API token
+* Add optional `BOOKINGSYNC_WEBHOOK_SECRET` for verifying webhook signatures, falling back to `BOOKINGSYNC_APP_SECRET`
+
 # 4.2.0 - 2024-01-17
 
 * Set `accounts_user_id` and `user_id` for Universe API

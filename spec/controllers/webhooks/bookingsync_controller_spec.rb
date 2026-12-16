@@ -32,4 +32,51 @@ describe Webhooks::BookingsyncController do
       expect(response.status).to eq 422
     end
   end
+
+  def with_webhook_secret(value)
+    previous = ENV.fetch("BOOKINGSYNC_WEBHOOK_SECRET", nil)
+    ENV["BOOKINGSYNC_WEBHOOK_SECRET"] = value
+    yield
+  ensure
+    ENV["BOOKINGSYNC_WEBHOOK_SECRET"] = previous
+  end
+
+  context "when BOOKINGSYNC_WEBHOOK_SECRET is set" do
+    let(:webhook_secret) { "separate-webhook-signing-key" }
+    let(:app_secret) { ENV.fetch("BOOKINGSYNC_APP_SECRET") }
+
+    def signature(key, payload)
+      OpenSSL::HMAC.hexdigest(OpenSSL::Digest.new("sha1"), key, payload)
+    end
+
+    around { |example| with_webhook_secret(webhook_secret) { example.run } }
+
+    it "accepts the old signature made with the webhook secret" do
+      @request.headers["X-Content-Signature"] = signature(webhook_secret, Base64.encode64("foo"))
+      post :everything, body: "foo"
+      expect(response).to be_ok
+    end
+
+    it "accepts the new signature made with the webhook secret" do
+      @request.headers["X-Content-Signature"] = signature(webhook_secret, Base64.strict_encode64("foo"))
+      post :everything, body: "foo"
+      expect(response).to be_ok
+    end
+
+    it "rejects a signature made with the client secret" do
+      @request.headers["X-Content-Signature"] = signature(app_secret, Base64.strict_encode64("foo"))
+      post :everything, body: "foo"
+      expect(response.status).to eq 422
+    end
+  end
+
+  context "when BOOKINGSYNC_WEBHOOK_SECRET is blank" do
+    around { |example| with_webhook_secret("") { example.run } }
+
+    it "falls back to the client secret" do
+      @request.headers["X-Content-Signature"] = "2ef33a9deaefe9a6ad0226c8c9db272ca126f10b"
+      post :everything, body: "foo"
+      expect(response).to be_ok
+    end
+  end
 end

@@ -5,6 +5,9 @@ module BookingsyncApplication
 
       def authenticate_account!
         if auth = request.headers["Authorization"].presence
+          # Token-authenticated requests must not create or change the browser session.
+          request.session_options[:skip] = true
+
           response = Faraday.new(url: bookingsync_url).get do |req|
             req.url auth_path
             req.headers["Authorization"] = auth
