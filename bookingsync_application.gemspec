@@ -23,6 +23,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'jsonapi-resources', '~> 0.1'
   s.add_dependency 'synced'
   s.add_dependency 'dotenv-rails'
+  s.add_dependency 'csv' # required by jsonapi-resources, no longer a default gem in Ruby 3.4
 
   s.add_development_dependency 'appraisal'
   s.add_development_dependency 'rspec-rails'
