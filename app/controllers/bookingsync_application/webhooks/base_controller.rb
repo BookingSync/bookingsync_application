@@ -17,13 +17,15 @@ class BookingsyncApplication::Webhooks::BaseController < ApplicationController
   end
 
   def old_signature
-    OpenSSL::HMAC.hexdigest(digest, ENV["BOOKINGSYNC_APP_SECRET"],
-      base64_encoded_payload)
+    OpenSSL::HMAC.hexdigest(digest, webhook_secret, base64_encoded_payload)
   end
 
   def new_signature
-    OpenSSL::HMAC.hexdigest(digest, ENV["BOOKINGSYNC_APP_SECRET"],
-      base64_strict_encoded_payload)
+    OpenSSL::HMAC.hexdigest(digest, webhook_secret, base64_strict_encoded_payload)
+  end
+
+  def webhook_secret
+    ENV["BOOKINGSYNC_WEBHOOK_SECRET"].presence || ENV["BOOKINGSYNC_APP_SECRET"]
   end
 
   def digest

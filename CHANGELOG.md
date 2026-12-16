@@ -1,5 +1,7 @@
 # master
 
+* Don't create or change the browser session when a request is authenticated with a BookingSync Universe API token
+* Add optional `BOOKINGSYNC_WEBHOOK_SECRET` for verifying webhook signatures, falling back to `BOOKINGSYNC_APP_SECRET`
 * Add `csv` as a runtime dependency, required by `jsonapi-resources` on Ruby 3.4+
 
 # 4.2.0 - 2024-01-17
