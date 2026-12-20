@@ -1,5 +1,7 @@
 # master
 
+* Expose the token's `application_uid` on the BookingSync Universe API authorization scope
+
 # 4.2.0 - 2026-12-16
 
 * Don't create or change the browser session when a request is authenticated with a BookingSync Universe API token

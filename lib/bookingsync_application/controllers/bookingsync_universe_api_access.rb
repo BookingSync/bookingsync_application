@@ -72,6 +72,10 @@ module BookingsyncApplication
           auth.fetch("user_id")
         end
 
+        def application_uid
+          auth["application_uid"]
+        end
+
         def allows_access_for?(required_scopes)
           required_scopes.any? { |scope| scopes.include?(scope) }
         end
